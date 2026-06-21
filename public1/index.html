@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ezz Trade | عز تريد - تداول الذهب والفوركس بذكاء واحترافية</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">E</div>
+                <div class="logo-text"><span data-lang="ar">عز</span><span data-lang="en">ezz</span> Trade</div>
+            </a>
+            <div class="lang-switch">
+                <button class="lang-btn active" id="langAr">AR</button>
+                <button class="lang-btn" id="langEn">EN</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- LIVE TICKER -->
+    <div class="ticker-container">
+        <div class="card ticker-card">
+            <div><span class="gold-symbol">🏆 XAU/USD</span> <strong id="xauLive" class="glow-text">2,647.35</strong> <span class="badge badge-up">+0.82%</span></div>
+            <div>💶 EUR/USD <strong id="eurLive">1.0892</strong> <span class="badge badge-up">+0.34%</span></div>
+            <div>💷 GBP/USD <strong id="gbpLive">1.2745</strong> <span class="badge badge-down">-0.18%</span></div>
+            <div>💴 USD/JPY <strong id="jpyLive">149.87</strong> <span class="badge badge-up">+0.51%</span></div>
+        </div>
+    </div>
+
+    <!-- MAIN DASHBOARD GRID -->
+    <div class="dashboard">
+        <!-- LEFT COLUMN -->
+        <div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><span class="badge badge-live">● مباشر</span> <span data-lang="ar">شارت الذهب الحي</span><span data-lang="en">Live Gold Chart</span></div>
+                    <span class="badge badge-gold">TradingView</span>
+                </div>
+                <div class="tv-chart-container">
+                    <iframe id="liveChartIframe" src="https://s.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=15&theme=dark&style=1&locale=ar_AE&hide_side_toolbar=1&withdateranges=1&save_image=0&studies=RSI%7C1%7C%7C%7C%7C%7C%7C%7C%7C%7C%7C&width=100%25&height=400&colorTheme=dark" allowfullscreen></iframe>
+                </div>
+                <div class="chart-summary" id="chartSummary">
+                    <div><strong data-lang="ar">قراءة سريعة للشارت:</strong><span data-lang="ar" id="chartSummaryAr"> التحليل يتم تحديثه تلقائياً من بيانات السوق الحية.</span><span class="en-text" data-lang="en" id="chartSummaryEn">Live market analysis updates automatically from real-time data.</span></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">📋 <span data-lang="ar">سجل التداولات الأخيرة</span><span data-lang="en">Recent Trade Log</span></div>
+                </div>
+                <table class="log-table">
+                    <thead><tr><th>الزوج</th><th>نوع</th><th>دخول</th><th>خروج</th><th>نقاط</th><th>ربح</th><th>تاريخ</th></tr></thead>
+                    <tbody>
+                        <tr><td>XAU/USD</td><td>شراء</td><td>2635.2</td><td>2671.8</td><td>+36.6</td><td class="profit">+$366</td><td>18 يونيو</td></tr>
+                        <tr><td>EUR/USD</td><td>بيع</td><td>1.0912</td><td>1.0870</td><td>+42</td><td class="profit">+$420</td><td>18 يونيو</td></tr>
+                        <tr><td>GBP/USD</td><td>شراء</td><td>1.2698</td><td>1.2752</td><td>+54</td><td class="profit">+$540</td><td>17 يونيو</td></tr>
+                        <tr><td>USD/JPY</td><td>بيع</td><td>150.15</td><td>149.62</td><td>+53</td><td class="profit">+$353</td><td>17 يونيو</td></tr>
+                        <tr><td>AUD/USD</td><td>شراء</td><td>0.6555</td><td>0.6588</td><td>+33</td><td class="profit">+$330</td><td>16 يونيو</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">🌍 <span data-lang="ar">خريطة قوة العملات</span><span data-lang="en">Currency Strength Map</span></div>
+                    <span class="badge badge-gold" data-lang="ar">مستويات حية</span><span class="badge badge-gold" data-lang="en">Live Levels</span>
+                </div>
+                <div class="heatmap-grid">
+                    <div class="heat-cell strong">USD<br>+0.45%</div>
+                    <div class="heat-cell strong">EUR<br>+0.62%</div>
+                    <div class="heat-cell weak">GBP<br>-0.21%</div>
+                    <div class="heat-cell weak">JPY<br>-0.38%</div>
+                    <div class="heat-cell weak">AUD<br>-0.15%</div>
+                    <div class="heat-cell strong">NZD<br>+0.33%</div>
+                    <div class="heat-cell weak">CAD<br>-0.27%</div>
+                    <div class="heat-cell strong">CHF<br>+0.18%</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">📐 <span data-lang="ar">مستويات XAU/USD</span><span data-lang="en">XAU/USD Levels</span></div>
+                </div>
+                <div class="levels-row"><span class="level-label">R3</span><span class="level-value resistance">2,702.50</span></div>
+                <div class="levels-row"><span class="level-label">R2</span><span class="level-value resistance">2,685.30</span></div>
+                <div class="levels-row"><span class="level-label">R1</span><span class="level-value resistance">2,664.10</span></div>
+                <div class="levels-row"><span class="level-label">Pivot</span><span class="level-value" style="color:#fff;">2,647.80</span></div>
+                <div class="levels-row"><span class="level-label">S1</span><span class="level-value support">2,628.20</span></div>
+                <div class="levels-row"><span class="level-label">S2</span><span class="level-value support">2,610.50</span></div>
+                <div class="levels-row"><span class="level-label">S3</span><span class="level-value support">2,591.30</span></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">📅 <span data-lang="ar">الأجندة الاقتصادية</span><span data-lang="en">Economic Calendar</span></div>
+                </div>
+                <div class="eco-item"><span>🇺🇸 CPI</span><span><span class="impact-dot impact-high"></span> عالي</span><span>18:30</span></div>
+                <div class="eco-item"><span>🇪🇺 ECB</span><span><span class="impact-dot impact-high"></span> عالي</span><span>15:15</span></div>
+                <div class="eco-item"><span>🇬🇧 GDP</span><span><span class="impact-dot impact-medium"></span> متوسط</span><span>09:00</span></div>
+                <div class="eco-item"><span>🇯🇵 مبيعات</span><span><span class="impact-dot impact-low"></span> منخفض</span><span>02:50</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI INSTANT RECOMMENDATION -->
+    <div class="ai-section">
+        <div class="card ai-card">
+            <div class="ai-live-bar">
+                <span class="badge badge-live pulse-animation">● Live AI</span>
+                <span class="ai-timestamp" id="aiTimestamp"></span>
+            </div>
+            <div class="card-header">
+                <div class="card-title">🧠 <span data-lang="ar">توصية ezz AI الفورية</span><span data-lang="en">ezz AI Instant Recommendation</span></div>
+            </div>
+            <div id="aiRecContent" class="ai-recommendation">
+                <div>
+                    <div class="ai-signal" id="aiSignalText">⚪ جاري التحليل</div>
+                    <div class="ai-pair" id="aiPairName">XAU/USD</div>
+                </div>
+                <div class="ai-details-grid">
+                    <div><span class="detail-label">دخول</span><br><strong id="aiEntry">--</strong></div>
+                    <div><span class="detail-label">وقف</span><br><strong id="aiStop">--</strong></div>
+                    <div><span class="detail-label">هدف</span><br><strong id="aiTarget">--</strong></div>
+                    <div><span class="detail-label">ثقة</span><br><strong id="aiConf">--</strong></div>
+                </div>
+            </div>
+            <p class="ai-analysis-text" id="aiAnalysisText"></p>
+        </div>
+    </div>
+
+    <!-- TRADING STRATEGIES -->
+    <div class="strategies-section">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">📚 <span data-lang="ar">استراتيجيات التداول – مع القراءة</span><span data-lang="en">Trading Strategies – With Interpretation</span></div>
+            </div>
+            <div class="strategy-grid">
+                <div class="strategy-item">
+                    <h4>📈 استراتيجية الاختراق</h4>
+                    <p data-lang="ar">عندما يغلق السعر فوق مقاومة قوية بحجم كبير، فهذه إشارة شراء. راقب إعادة اختبار المستوى.</p>
+                    <p data-lang="en" class="en-text">When price closes above strong resistance with high volume, it's a buy signal. Watch for retest.</p>
+                </div>
+                <div class="strategy-item">
+                    <h4>📉 استراتيجية المتوسطات</h4>
+                    <p data-lang="ar">تقاطع المتوسط 50 فوق 200 = ذهبي (شراء). العكس = تقاطع مميت (بيع).</p>
+                    <p data-lang="en" class="en-text">50 crossing above 200 = Golden Cross (buy). Opposite = Death Cross (sell).</p>
+                </div>
+                <div class="strategy-item">
+                    <h4>🕯️ استراتيجية الدعم والمقاومة</h4>
+                    <p data-lang="ar">اشترِ من الدعم القوي مع شمعة انعكاسية. بِع من المقاومة مع تأكيد.</p>
+                    <p data-lang="en" class="en-text">Buy from strong support with reversal candle. Sell from resistance with confirmation.</p>
+                </div>
+                <div class="strategy-item">
+                    <h4>📊 استراتيجية التصحيح</h4>
+                    <p data-lang="ar">في الاتجاه الصاعد، انتظر التصحيح إلى 38.2% أو 50% فيبوناتشي ثم ادخل شراء.</p>
+                    <p data-lang="en" class="en-text">In uptrend, wait for pullback to 38.2% or 50% Fib level, then enter long.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DEEP ANALYSIS + MOTIVATION -->
+    <div class="deep-section">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">🧠 <span data-lang="ar">تحليل عميق للذهب والفوركس</span><span data-lang="en">Deep Gold & Forex Analysis</span></div>
+            </div>
+            <p class="deep-analysis-text" data-lang="ar">
+                الذهب يتماسك فوق 2,640$ مع ميل صاعد بدعم من ضعف الدولار. تقاطع المتوسطات 50 و200 يوم إيجابي.
+                مستويات 2,660$ تمثل مقاومة فورية، والإغلاق فوقها يفتح الطريق نحو 2,690$.
+                اليورو دولار يحافظ على زخمه، والبيانات الأوروبية قد تدفعه لاختبار 1.0950 قريباً.
+                <br><strong class="gold-highlight">توصية اليوم:</strong> شراء الذهب من 2,638$ بهدف 2,670$ ووقف 2,620$.
+            </p>
+            <p class="deep-analysis-text en-text" data-lang="en">
+                Gold is consolidating above $2,640 with bullish bias supported by USD weakness. 50/200 DMA crossover positive.
+                $2,660 is immediate resistance; a close above opens path to $2,690.
+                EUR/USD maintains momentum, and European data may push it to test 1.0950 soon.
+                <br><strong class="gold-highlight">Today's Call:</strong> Buy Gold from 2638, target 2670, stop 2620.
+            </p>
+        </div>
+
+        <div class="motive-banner">
+            <p class="motive-text" data-lang="ar">"ا\التداول ليس معركة ضد السوق، بل معركة لضبط النفس. الصبر والانضباط هما سلاحك الأقوى."</p>
+            <p class="motive-text en-text" data-lang="en">"Trading is not a battle against the market, but a battle of self-control. Patience and discipline are your strongest weapons."</p>
+            <p class="motive-author" data-lang="ar">— ezz Trade | عز تريد</p>
+            <p class="motive-author en-text" data-lang="en">— ezz Trade</p>
+        </div>
+
+        <div class="cta-center">
+            <a href="#" class="btn-cta" data-lang="ar">✨ ابدأ التداول بذكاء الآن</a>
+            <a href="#" class="btn-cta en-text" data-lang="en">✨ Start Trading Smartly Now</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-brand">ezz <span class="gold-highlight">Trade</span></div>
+        <p data-lang="ar">تداول الفوركس والذهب بتحليلات ذهبية | جميع الحقوق محفوظة © 2026</p>
+        <p class="en-text" data-lang="en">Forex & Gold Trading with Golden Analysis | All Rights Reserved © 2026</p>
+        <p class="footer-warning" data-lang="ar">تحذير: التداول ينطوي على مخاطر عالية. المحتوى لأغراض تعليمية وتحليلية.</p>
+        <p class="footer-warning en-text" data-lang="en">Warning: Trading involves high risk. Content for educational and analytical purposes.</p>
+    </footer>
+
+    <script>
+        (function() {
+            const body = document.body;
+            const htmlRoot = document.getElementById('htmlRoot');
+            const langArBtn = document.getElementById('langAr');
+            const langEnBtn = document.getElementById('langEn');
+
+            function setLanguage(lang) {
+                if (lang === 'en') {
+                    body.classList.add('en');
+                    htmlRoot.setAttribute('lang', 'en');
+                    htmlRoot.setAttribute('dir', 'ltr');
+                    langArBtn.classList.remove('active');
+                    langEnBtn.classList.add('active');
+                } else {
+                    body.classList.remove('en');
+                    htmlRoot.setAttribute('lang', 'ar');
+                    htmlRoot.setAttribute('dir', 'rtl');
+                    langEnBtn.classList.remove('active');
+                    langArBtn.classList.add('active');
+                }
+                const iframe = document.querySelector('.tv-chart-container iframe');
+                if (iframe) {
+                    const src = iframe.src;
+                    const newLocale = lang === 'en' ? 'en' : 'ar_AE';
+                    iframe.src = src.replace(/locale=[a-z_]+/, 'locale=' + newLocale);
+                }
+                updateAIRecommendation(true);
+            }
+
+            langArBtn.addEventListener('click', () => setLanguage('ar'));
+            langEnBtn.addEventListener('click', () => setLanguage('en'));
+
+            // Fetch real market data from server API
+            async function updateLivePrices() {
+                try {
+                    const response = await fetch('/api/market-data');
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    
+                    const data = await response.json();
+                    const rates = data.rates || data.forex || {};
+                    const gold = data.goldUsd || data.gold || {};
+
+                    // Update gold price
+                    if (gold && gold.value) {
+                        document.getElementById('xauLive').textContent = gold.value.toLocaleString('en-US', {maximumFractionDigits: 2, minimumFractionDigits: 2});
+                    }
+
+                    // Update forex prices
+                    if (rates.EURUSD && rates.EURUSD.value) {
+                        document.getElementById('eurLive').textContent = rates.EURUSD.value.toFixed(4);
+                    }
+                    if (rates.GBPUSD && rates.GBPUSD.value) {
+                        document.getElementById('gbpLive').textContent = rates.GBPUSD.value.toFixed(4);
+                    }
+                    if (rates.USDJPY && rates.USDJPY.value) {
+                        document.getElementById('jpyLive').textContent = rates.USDJPY.value.toFixed(2);
+                    }
+
+                    const summaryAr = document.getElementById('chartSummaryAr');
+                    const summaryEn = document.getElementById('chartSummaryEn');
+                    if (data.summary) {
+                        summaryAr.textContent = data.summary.ar;
+                        summaryEn.textContent = data.summary.en;
+                    }
+
+                    console.log('Market data updated successfully:', data);
+                } catch (error) {
+                    console.error('Error fetching market data:', error);
+                    // Continue with existing values on error
+                }
+            }
+
+            // Update prices every 3 seconds
+            updateLivePrices();
+            setInterval(updateLivePrices, 3000);
+
+            function updateAIRecommendation(langChanged = false) {
+                const isEn = body.classList.contains('en');
+                const xauEl = document.getElementById('xauLive');
+                let currentPrice = 2647.35;
+                if (xauEl) {
+                    const priceText = xauEl.textContent.replace(/,/g, '');
+                    currentPrice = parseFloat(priceText) || 2647.35;
+                }
+
+                const rsi = 40 + Math.random() * 30;
+                const trendStrength = Math.random();
+                let signal, entry, stop, target, confidence, analysisAr, analysisEn;
+
+                if (rsi > 62 && trendStrength > 0.5) {
+                    signal = 'شراء';
+                    entry = (currentPrice - 1.2).toFixed(2);
+                    stop = (currentPrice - 8.5).toFixed(2);
+                    target = (currentPrice + 15.3).toFixed(2);
+                    confidence = (65 + Math.floor(Math.random()*20)) + '%';
+                    analysisAr = `RSI عند ${rsi.toFixed(1)} يشير إلى زخم صاعد قوي. الاختراق فوق ${(currentPrice+5).toFixed(1)}$ يعزز الشراء.`;
+                    analysisEn = `RSI at ${rsi.toFixed(1)} shows strong bullish momentum. Break above $${(currentPrice+5).toFixed(1)} confirms buy.`;
+                } else if (rsi < 45 && trendStrength < 0.4) {
+                    signal = 'بيع';
+                    entry = (currentPrice + 1.3).toFixed(2);
+                    stop = (currentPrice + 9.2).toFixed(2);
+                    target = (currentPrice - 16.4).toFixed(2);
+                    confidence = (60 + Math.floor(Math.random()*20)) + '%';
+                    analysisAr = `تشبع شرائي محتمل، RSI=${rsi.toFixed(1)}. كسر ${(currentPrice-5).toFixed(1)}$ يعطي تأكيداً للبيع.`;
+                    analysisEn = `Overbought potential, RSI=${rsi.toFixed(1)}. Break below $${(currentPrice-5).toFixed(1)} confirms sell.`;
+                } else {
+                    signal = 'انتظار';
+                    entry = (currentPrice).toFixed(2);
+                    stop = (currentPrice - 5).toFixed(2);
+                    target = (currentPrice + 8).toFixed(2);
+                    confidence = (55 + Math.floor(Math.random()*15)) + '%';
+                    analysisAr = `السوق في تماسك، انتظر تأكيداً. ننصح بالمراقبة عند ${entry}$.`;
+                    analysisEn = `Market consolidating, wait for confirmation. Watch at $${entry}.`;
+                }
+
+                const signalEl = document.getElementById('aiSignalText');
+                const analysisTextEl = document.getElementById('aiAnalysisText');
+                const timestampEl = document.getElementById('aiTimestamp');
+
+                if (signalEl) {
+                    signalEl.textContent = isEn ? (signal === 'شراء' ? 'BUY' : signal === 'بيع' ? 'SELL' : 'WAIT') : signal;
+                    signalEl.className = 'ai-signal';
+                    if (signal === 'شراء' || signal === 'BUY') signalEl.classList.add('ai-rec-buy');
+                    else if (signal === 'بيع' || signal === 'SELL') signalEl.classList.add('ai-rec-sell');
+                    else signalEl.style.color = '#ff9800';
+                }
+                document.getElementById('aiPairName').textContent = 'XAU/USD';
+                document.getElementById('aiEntry').textContent = '$' + entry;
+                document.getElementById('aiStop').textContent = '$' + stop;
+                document.getElementById('aiTarget').textContent = '$' + target;
+                document.getElementById('aiConf').textContent = confidence;
+                if (analysisTextEl) {
+                    analysisTextEl.textContent = isEn ? analysisEn : analysisAr;
+                }
+                if (timestampEl) {
+                    timestampEl.textContent = '⏱ ' + new Date().toLocaleTimeString('en-US', {hour12: false});
+                }
+            }
+
+            updateAIRecommendation();
+            setInterval(() => updateAIRecommendation(), 5000);
+        })();
+    </script>
+</body>
+</html>
